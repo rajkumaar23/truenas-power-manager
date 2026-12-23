@@ -1,6 +1,16 @@
 # TrueNAS Power Manager
 
+[![Docker image](https://img.shields.io/badge/Docker-ghcr.io-2496ED?logo=docker&logoColor=white)](https://ghcr.io/rajkumaar23/truenas-power-manager)
+[![Version](https://img.shields.io/github/v/tag/rajkumaar23/truenas-power-manager?label=version&color=blue)](https://github.com/rajkumaar23/truenas-power-manager/tags)
+![Go 1.25](https://img.shields.io/badge/Go-1.25-00ADD8?logo=go&logoColor=white)
+[![Publish](https://github.com/rajkumaar23/truenas-power-manager/actions/workflows/publish.yml/badge.svg)](https://github.com/rajkumaar23/truenas-power-manager/actions/workflows/publish.yml)
+[![License MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 Keeps a backup TrueNAS server off when it doesn't need to be running. It powers the machine on before the nightly backup window and shuts it down gracefully once replication finishes — without ever cutting off a transfer mid-way.
+
+<a href="docs/topology.svg">
+  <img src="docs/topology.svg" alt="Network topology: truenas-power-manager runs on the source LAN with macvlan, SSHes to source TrueNAS for replication status, and reaches backup TrueNAS IPMI through a WireGuard tunnel" width="900" />
+</a>
 
 Power is controlled through the server's IPMI interface using `ipmitool`, which runs directly inside the container. The container sits on the source TrueNAS network and reaches the backup network's IPMI through a WireGuard tunnel. Backup status is checked by SSHing into the source TrueNAS and querying replication task state via `midclt`.
 
@@ -66,11 +76,11 @@ cp wg0.conf.example wg0.conf
 Create a `.env` file with your values:
 
 ```bash
-IPMI_HOST=192.168.2.100
+IPMI_HOST=192.0.2.100
 IPMI_USER=ADMIN
 IPMI_PASSWORD=your-password
 
-TRUENAS_HOST=192.168.1.101
+TRUENAS_HOST=198.51.100.10
 TRUENAS_USER=root
 TRUENAS_PASSWORD=your-password
 ```
